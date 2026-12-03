@@ -315,6 +315,7 @@ fn file_meta_from_sst_info(
         primary_key_min: None,
         primary_key_max: None,
         preserve_row_sequence: false,
+        dedup_marker_trusted: false,
         format: Default::default(),
     }
 }
@@ -519,6 +520,7 @@ pub(super) async fn run_direct_sst(args: DirectArgs) {
         append_mode: table.append_mode,
         pending_tails: Default::default(),
         series_indexes: Default::default(),
+        series_window_seconds: None,
         handoff_floors: Default::default(),
     };
     let checkpoint = RegionCheckpoint {
